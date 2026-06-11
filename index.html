@@ -263,8 +263,8 @@ function scrollBottom() {
 
 /* LOAD CHATS */
 async function loadChats() {
-    const res = await fetch("http://localhost:5000/chats");
-    const chats = await res.json();
+    const res = await fetch("https://ai-chatbot-y3bw.onrender.com/chats");
+const chats = await res.json();
 
     chatCache = chats;
 
@@ -323,7 +323,7 @@ function renderMessage(role, text) {
 /* DELETE */
 async function deleteChat(e, id) {
     e.stopPropagation();
-    await fetch(`http://localhost:5000/chat/${id}`, { method: "DELETE" });
+    await fetch(`https://ai-chatbot-y3bw.onrender.com/chat/${id}`, { method: "DELETE" });
     loadChats();
 }
 
@@ -359,7 +359,7 @@ async function sendMessage(customMsg = null) {
     box.appendChild(typing);
     scrollBottom();
 
-    const res = await fetch("http://localhost:5000/chat", {
+    const res = await fetch("https://ai-chatbot-y3bw.onrender.com/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
